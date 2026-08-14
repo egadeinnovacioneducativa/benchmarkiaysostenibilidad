@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benchmark de IA y Sostenibilidad — Informe para Decanatura | EGADE</title>
+<style>
+  :root{
+    --blue:#014A99;
+    --blue-dark:#0B3B75;
+    --blue-tint:#EAF1FB;
+    --blue-tint-2:#DCE9F8;
+    --ink:#17202A;
+    --ink-secondary:#48505A;
+    --ink-muted:#7A8390;
+    --surface:#FFFFFF;
+    --surface-alt:#F6F8FB;
+    --border:#E1E6ED;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,35,65,.06), 0 6px 20px rgba(15,35,65,.06);
+    --serif:Cambria, Georgia, "Times New Roman", serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;background:var(--surface-alt);color:var(--ink);font-family:var(--sans);}
+  body{line-height:1.55;}
+  img{max-width:100%;}
+  a{color:var(--blue);}
+
+  /* layout */
+  .shell{display:flex;max-width:1360px;margin:0 auto;}
+  aside.sidebar{width:270px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px 30px;border-right:1px solid var(--border);background:#fff;}
+  
+  /* Ajuste para que el logo del sidebar mantenga su proporción */
+  .sidebar-logo{height:auto;max-height:40px;object-fit:contain;display:block;margin:4px 10px 18px;}
+  
+  .sidebar-title{font-family:var(--serif);font-size:13.5px;color:var(--ink-secondary);padding:0 10px 14px;border-bottom:1px solid var(--border);margin-bottom:10px;}
+  .nav-link{display:block;padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--ink-secondary);text-decoration:none;margin-bottom:2px;}
+  .nav-link:hover{background:var(--surface-alt);color:var(--ink);}
+  .nav-link.active{background:var(--blue-tint);color:var(--blue-dark);font-weight:700;}
+  main{flex:1;min-width:0;}
+  .content-wrap{max-width:880px;margin:0 auto;padding:0 40px 100px;}
+
+  /* cover */
+  .cover{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:60px 40px;max-width:880px;margin:0 auto;}
+  
+  /* Ajuste para que el cover logo se vea bien y no se distorsione */
+  .cover-logo{height:auto;max-height:65px;width:auto;object-fit:contain;margin-bottom:34px;}
+  
+  .cover-eyebrow{color:var(--blue);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
+  .cover-title{font-family:var(--serif);font-size:40px;line-height:1.2;color:var(--ink);margin:0 0 20px;max-width:720px;}
+  .cover-sub{font-size:17px;color:var(--ink-secondary);font-style:italic;max-width:640px;margin:0 0 34px;line-height:1.5;}
+  .cover-meta{border-top:2px solid var(--blue);padding-top:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--ink-secondary);margin-bottom:34px;}
+  .cover-meta strong{color:var(--ink);}
+  .cover-cta{align-self:flex-start;}
+
+  /* headings */
+  .doc-h1{font-family:var(--serif);font-size:27px;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:10px;margin:56px 0 20px;scroll-margin-top:24px;}
+  main .content-wrap > .doc-h1:first-child{margin-top:0;}
+  .doc-h2{font-family:var(--serif);font-size:19px;color:var(--blue-dark);margin:32px 0 12px;}
+  .doc-h3{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink);margin:24px 0 10px;}
+  .doc-p{font-size:15.5px;color:var(--ink);margin:0 0 14px;line-height:1.65;}
+  .muted-p{color:var(--ink-muted);font-style:italic;font-size:14px;}
+  .highlight-p{background:var(--blue-tint);border-left:3px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;font-weight:600;color:var(--blue-dark);}
+  .doc-ul{margin:0 0 16px;padding-left:22px;}
+  .doc-ul li{font-size:15.5px;color:var(--ink);margin-bottom:9px;line-height:1.6;}
+  .doc-ul-sub li{font-size:14px;color:var(--ink-secondary);margin-bottom:6px;}
+
+  .doc-quote{margin:18px 0;padding:4px 20px;border-left:3px solid var(--blue);}
+  .doc-quote p{font-style:italic;color:var(--blue-dark);font-size:15.5px;margin:0 0 6px;}
+  .doc-quote cite{font-size:12.5px;color:var(--ink-muted);font-style:italic;}
+
+  .table-scroll{overflow-x:auto;margin:16px 0 24px;border:1px solid var(--border);border-radius:10px;}
+  table.doc-table{border-collapse:collapse;width:100%;font-size:13.5px;}
+  table.doc-table-wide{min-width:900px;}
+  table.doc-table th{background:var(--blue);color:#fff;text-align:left;padding:10px 12px;font-weight:700;white-space:nowrap;}
+  table.doc-table td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top;color:var(--ink-secondary);}
+  table.doc-table tr:nth-child(even) td{background:var(--surface-alt);}
+
+  .profile{padding:16px 0;border-top:1px solid var(--border);}
+  .profile:first-of-type{border-top:none;}
+  .profile-head{margin-bottom:6px;}
+  .profile-name{font-weight:700;color:var(--blue-dark);font-size:15.5px;}
+  .profile-region{font-style:italic;color:var(--ink-muted);font-size:13.5px;}
+
+  .refs-list{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:18px 20px;max-height:520px;overflow-y:auto;}
+  .doc-ref{font-size:13px;color:var(--ink-secondary);margin:0 0 12px;padding-left:28px;text-indent:-28px;line-height:1.5;}
+
+  .btn{display:inline-block;border:none;border-radius:10px;padding:12px 22px;font-family:var(--sans);font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue-dark);}
+
+  footer.doc-footer{max-width:880px;margin:0 auto;padding:30px 40px 80px;color:var(--ink-muted);font-size:12.5px;border-top:1px solid var(--border);}
+
+  .mobile-nav-toggle{display:none;}
+  @media (max-width: 900px){
+    aside.sidebar{position:fixed;left:-280px;top:0;z-index:50;transition:left .2s ease;box-shadow:var(--shadow);}
+    aside.sidebar.open{left:0;}
+    .mobile-nav-toggle{display:flex;position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;gap:10px;}
+    .mobile-nav-toggle button{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;}
+    .content-wrap{padding:0 20px 80px;}
+    .cover{padding:40px 20px;}
+    .cover-title{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+  <div class="mobile-nav-toggle"><button id="navToggle">☰ Contenido</button><span style="font-size:13px;color:var(--ink-muted);font-weight:600;">Benchmark IA y Sostenibilidad</span></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      
+      <!-- Se ha colocado la URL correcta del logo aquí -->
+      <img class="sidebar-logo" src="https://image.admisiones.tec.mx/lib/fe2b11747364057f721176/m/1/b910ad21-1913-4ce0-8f35-38c908814125.png" alt="Logo EGADE">
+      
+      <!-- El resto de tu contenido truncado iría a partir de aquí -->
